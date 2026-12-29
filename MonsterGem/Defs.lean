@@ -60,7 +60,9 @@ def next : PairType → PairType
   | t4A => t2B | t4B => t2A | t5A => t5A | t6A => t3A
 
 /-- Number of axes that form a pair of the given type with a fixed axis: the subdegrees of the
-Monster on its 2A involutions, listed in [DMS], Section 5. -/
+Monster on its 2A involutions, listed in [DMS], Section 5. The number belonging to each type is
+`|2.B|` divided by the order of the stabiliser of the pair: 2².²E₆(2) for 2A, 2²⁺²².Co₂ for 2B,
+Fi₂₃ for 3A, Th for 3C, 2¹⁺²².McL for 4A, 2.F₄(2) for 4B, HN for 5A, 2.Fi₂₂ for 6A. -/
 def count : PairType → ℕ
   | t1A => 1 | t2A => 27143910000 | t2B => 11707448673375 | t3A => 2031941058560000
   | t3C => 91569524834304000 | t4A => 1102935324621312000 | t4B => 1254793905192960000

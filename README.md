@@ -13,7 +13,7 @@ This answers the yes/no part of a question by Jim Eadon: [MathOverflow 520004](h
 **The proof in this repository was found by an AI, not by a human.**
 
 - Claude (Opus 5.6, in Claude Code) found the argument and the certificates, and wrote the Python code, the Lean formalisation and these files.
-- ChatGPT (gpt-6-luna), Gemini 4 Neon and a separate Claude agent were asked to look for errors. The separate Claude agent recomputed the 443 certificate without seeing the code. All three judged the proof correct, with minor corrections to the wording, which have been made. ChatGPT and Gemini also compared the Lean statement with the claim and judged it faithful, with minor remarks.
+- ChatGPT (gpt-6-luna), Gemini 4 Neon and a separate Claude agent were asked to look for errors. The separate Claude agent recomputed the 443 certificate without seeing the code. All three judged the proof correct, with minor corrections to the wording, which have been made. ChatGPT, Gemini and another separate Claude agent also compared the Lean statement with the claim and judged it faithful, with minor remarks.
 - Halil İbrahim Ekici brought the question to the AI, asked for the independent checks and publishes the result. He does not claim the mathematical idea as his own. He has studied the proof and will answer questions about it.
 - **No human mathematician has reviewed the proof.** Please treat it accordingly. Corrections are welcome.
 
@@ -49,11 +49,13 @@ theorem ncard_vertices : M.vertices.ncard = 97239461142009186000
 
 `roundness K` is the radius of the smallest ball containing `K` divided by the radius of the largest ball inside `K`, with any centres. `roundness (cube n) = √n` is proved as well.
 
-**Assumed** (the fields of `GriessAlgebra` and `MonsterAxes`, each with a source): the Griess algebra is a commutative algebra of dimension 196884 with identity and associating form on which the group acts; the axes are primitive idempotents with eigenvalues 1, 0, 1/4, 1/32 and the known multiplicities; the number of axes of each Norton–Sakuma type with their inner products; the dimensions 0, 1, 1, 2, 2 of the spaces of invariant polynomials in degrees 1 to 5.
+**Assumed** (the fields of `GriessAlgebra` and `MonsterAxes`, each with a source): the Griess algebra is a commutative algebra of dimension 196884 with identity $\mathbf 1$ and a positive definite associating form, scaled so that axes have norm 1 and $(\mathbf 1,\mathbf 1)=48$, on which the group acts by isometric automorphisms; the axes are primitive idempotents with eigenvalues 1, 0, 1/4, 1/32 and the known multiplicities; the number of axes of each Norton–Sakuma type with their inner products; the dimensions 0, 1, 1, 2, 2 of the spaces of invariant polynomials in degrees 1 to 5.
 
 **Proved in Lean:** everything else, that is, the table of $X,N,Q$, the Laplacian formulas, the reduction to three unknown moments, both certificates, and the passage to the radii.
 
-**Not proved in Lean:** that the Monster and its Griess algebra satisfy these hypotheses. That is the published mathematics cited above.
+**Not proved in Lean:** that the Monster and its Griess algebra satisfy these hypotheses. That is the mathematics cited in the files. The invariant dimensions and the eigenvalues are cited from a preprint of December 2026 (Höhn and Seysen); the dimensions were also recomputed from the character table of the Monster.
+
+[`MonsterGem/Tests.lean`](MonsterGem/Tests.lean) tests the definitions: `homPoly` is Mathlib's space of homogeneous polynomials, $V$ has dimension 196883 and is irreducible, and the circumradius of the gem is exactly 1.
 
 There is no `sorry`, and the theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. To check:
 
